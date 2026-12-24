@@ -140,7 +140,8 @@ def main():
     unit_x = right - gw - d.textlength(txt, font=unit) - 20
     d.text((unit_x, rule_y + 140), txt, font=unit, fill=RED)
 
-    out = os.path.join(ROOT, "card.png")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", ROOT)
+    out = os.path.join(out_dir, "card.png")
     img.save(out, optimize=True)
     print("card.png", os.path.getsize(out), "bytes; total", total)
 
